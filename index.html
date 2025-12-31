@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>World Clock</title>
+
+    <!-- Moment.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+
+    <!-- Moment Timezone -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
+  </head>
+
+  <body>
+    <h1>World Time Zones</h1>
+
+    <select id="city-select">
+      <option value="">Select a city</option>
+      <option value="Europe/Paris">Paris 🇫🇷</option>
+      <option value="Asia/Tokyo">Tokyo 🇯🇵</option>
+      <option value="Australia/Sydney">Sydney 🇦🇺</option>
+    </select>
+
+    <script>
+      function showTime(event) {
+        let timezone = event.target.value;
+
+        if (timezone !== "") {
+          let now = moment().tz(timezone);
+          let formattedDate = now.format("dddd, MMMM D, YYYY h:mm A");
+
+          alert(`It is ${formattedDate} in ${timezone}`);
+        }
+      }
+
+      let citySelect = document.querySelector("#city-select");
+      citySelect.addEventListener("change", showTime);
+    </script>
+  </body>
+</html>
